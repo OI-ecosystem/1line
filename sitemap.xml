@@ -64,7 +64,7 @@
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://lifekit333.com/farm_folder.html</loc>
+    <loc>https://lifekit333.com/speech_folder.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -180,7 +180,7 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://lifekit333.com/farm/</loc>
+    <loc>https://lifekit333.com/speech/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
