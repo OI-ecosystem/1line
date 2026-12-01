@@ -373,6 +373,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lifekit333.com/blog/energy-price-cap-changing-what-it-means-for-my-bill/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- BLOG:END -->
 
 </urlset>
