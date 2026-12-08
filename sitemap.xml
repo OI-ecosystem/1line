@@ -185,6 +185,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://lifekit333.com/privacy/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://lifekit333.com/ask/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -370,6 +376,12 @@
   <url>
     <loc>https://lifekit333.com/blog/airdrop-farming-gas-fees-small-budget/</loc>
     <lastmod>2026-11-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://lifekit333.com/blog/gift-for-a-hobby-you-know-nothing-about/</loc>
+    <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
