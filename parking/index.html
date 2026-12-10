@@ -1,4 +1,4 @@
-<!-- 1LINE Parking v1.0 | Updated: 30 Nov 2026 | New tool, built the same way as 1LINE Speech from 1LINE Pitch v5.7 (same look, paid-access check, microphone, spelling check, text size, analytics). England and Wales: council Penalty Charge Notices and private Parking Charge Notices, first challenge, Notice to Owner, or after a rejection. Free appeal route worked out on the page (steps, dates, reasons that fit, evidence, pay-or-appeal numbers); rules from GOV.UK and Citizens Advice only. Paid appeal letter (module "parking"): send-to, letter, points and why, attach list, next steps, if they say no (come back for the second stage), check before sending. Scotland and Northern Ireland: told plainly they are not covered. Price and checkout set once, in the config script below. -->
+<!-- 1LINE Parking v1.1 | Updated: 10 Dec 2026 | Private charges brought in line with the Private Parking Code of Practice (in force from 21 December 2026), from the GOV.UK Code text: at least 40% off within 14 days and kept 14 days after a refused appeal; £100 charge cap and £70 debt-fee cap; 28-day appeals answered in 28 days; enforcement paused during second-stage appeals; 10-minute grace and 5/10-minute consideration periods; Appeals Charter cancel and £20 cases in the reason notes; three new tick boxes (paid in full before leaving, permit not displayed, sent there or stopped for directions). Council tickets unchanged. Previous: 1LINE Parking v1.0 | Updated: 30 Nov 2026 | New tool, built the same way as 1LINE Speech from 1LINE Pitch v5.7 (same look, paid-access check, microphone, spelling check, text size, analytics). England and Wales: council Penalty Charge Notices and private Parking Charge Notices, first challenge, Notice to Owner, or after a rejection. Free appeal route worked out on the page (steps, dates, reasons that fit, evidence, pay-or-appeal numbers); rules from GOV.UK and Citizens Advice only. Paid appeal letter (module "parking"): send-to, letter, points and why, attach list, next steps, if they say no (come back for the second stage), check before sending. Scotland and Northern Ireland: told plainly they are not covered. Price and checkout set once, in the config script below. -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -573,6 +573,9 @@ textarea.sp-small{min-height:96px;font-size:16px}
           <button type="button" class="sp-chip" data-r="emergency">Medical problem or emergency</button>
           <button type="button" class="sp-chip" data-r="driver">I was not driving, or the car was sold or stolen</button>
           <button type="button" class="sp-chip" data-r="details">Details on the ticket are wrong</button>
+          <button type="button" class="sp-chip" data-r="paidexit">I paid in full before I left</button>
+          <button type="button" class="sp-chip" data-r="notshown">Had a valid permit but forgot to display it</button>
+          <button type="button" class="sp-chip" data-r="directed">Sent there, or stopped briefly for directions</button>
           <button type="button" class="sp-chip" data-r="late">The letter arrived late</button>
         </div>
       </div>
@@ -812,17 +815,18 @@ function routeFor(d) {
   } else {
     facts.push('This is a private Parking Charge Notice: a charge under a contract with the landowner or parking company, not a fine.');
     if (d.stage !== 'rejected') {
-      steps.push(['Appeal to the parking company', 'Write to the company first. The notice says how and by when; it is usually 28 days. Companies usually offer 40% to 60% off if you pay within 14 days, and often still offer a reduced amount soon after rejecting an appeal.']);
-      dates.push([14, 'The reduced amount usually ends (check your notice)']);
-      dates.push([28, 'Appeal to the company: usually due by now (check your notice)']);
-      steps.push(['If they say no: an independent appeal', 'If the company is a member of the BPA, you can appeal to POPLA within 28 days of their rejection. If it is a member of the IPC, you can appeal free to the Independent Appeals Service within 21 days. The rejection letter says which.']);
+      steps.push(['Appeal to the parking company', 'Write to the company first, within 28 days. Under the Private Parking Code of Practice (in force from 21 December 2026) the company must answer within 28 days, and must offer at least 40% off if you pay within 14 days. If you appeal within 28 days and they say no, you can still pay at that reduced rate for a further 14 days from when you hear.']);
+      dates.push([14, 'The reduced amount for paying early ends (check your notice)']);
+      dates.push([28, 'Appeal to the company due']);
+      steps.push(['If they say no: an independent appeal', 'If the company is a member of the BPA, you can appeal to POPLA within 28 days of their rejection. If it is a member of the IPC, you can appeal free to the Independent Appeals Service within 21 days. The rejection letter says which. While a second-stage appeal is decided, enforcement and debt recovery must stop.']);
       facts.push('Stage: first appeal to the parking company.');
     } else {
-      steps.push(['Appeal to POPLA or the Independent Appeals Service', 'BPA members: appeal to POPLA within 28 days of the rejection. IPC members: appeal free to the Independent Appeals Service within 21 days. The rejection letter names the service and gives you a code to use.']);
+      steps.push(['Appeal to POPLA or the Independent Appeals Service', 'BPA members: appeal to POPLA within 28 days of the rejection. IPC members: appeal free to the Independent Appeals Service within 21 days. The rejection letter names the service and gives you a code to use. While it is decided, enforcement and debt recovery must stop.']);
       dates.push([21, 'Independent Appeals Service (IPC members) due']);
       dates.push([28, 'POPLA (BPA members) due']);
       facts.push('Stage: independent appeal after the company rejected the appeal: POPLA (BPA members, 28 days) or the Independent Appeals Service (IPC members, 21 days).');
     }
+    facts.push('Under the Private Parking Code of Practice (in force from 21 December 2026): charges are capped at £100, and the cap does not mean a charge is fair or payable in every case; at least 40% off for paying within 14 days, and after an appeal made within 28 days is refused the reduced rate stays available for a further 14 days; debt recovery fees are capped at £70, added only once a charge is overdue; appeals can be made within 28 days and must be answered within 28 days; enforcement and debt recovery must stop while a second-stage appeal is decided. GOV.UK says some new standards have an enforcement transition period.');
     facts.push('If the notice came to the registered keeper, the keeper does not have to say who was driving (Citizens Advice). In England and Wales a company can only pursue the keeper rather than the driver if it follows Schedule 4 of the Protection of Freedoms Act 2012.');
   }
   return { steps: steps, dates: dates, facts: facts };
@@ -840,34 +844,43 @@ var REASONS = {
     private: 'Proof that you paid or held a valid permit for the whole time is the strongest evidence there is. Attach it.' },
   reg:     { label: 'Paid but typed my registration wrong',
     council: 'Show the payment record. A keying mistake with a genuine payment is often cancelled once the payment is shown.',
-    private: 'Show the payment record. A keying mistake with a genuine payment is often cancelled once the payment is shown.' },
+    private: 'Show the payment record. Under the Private Parking Code of Practice (in force from 21 December 2026), a minor keying error when paying (like 0 for O or 1 for I) is one of the honest mistakes that should be cancelled on appeal, and paying under the wrong registration (a partner\u2019s or your old car\u2019s) should drop the charge to £20 for 14 days after a first appeal.' },
   machine: { label: 'Machine or app not working',
     council: 'Say what you tried, when, and what happened. Screenshots, or a note of the machine number, help.',
-    private: 'Say what you tried, when, and what happened. Screenshots, or a note of the machine number, help.' },
+    private: 'Say what you tried, when, and what happened. Screenshots, or a note of the machine number, help. Under the Private Parking Code of Practice (in force from 21 December 2026), broken payment machines with no reasonable other way to pay is one of the cases that should be cancelled on appeal.' },
   minutes: { label: 'Only a few minutes over',
     council: 'In England the law gives 10 minutes’ grace at the end of paid or permitted time in parking bays (not on yellow lines). Check whether you were within it.',
-    private: 'Citizens Advice says members of an accredited trade association must give you an extra 10 minutes before issuing a charge, and the time you entered the land should not on its own count as the start of your parking.' },
+    private: 'Under the Private Parking Code of Practice (in force from 21 December 2026) there is a grace period of at least 10 minutes after your paid or free time ends, except at clearly signed short-stay locations, plus a consideration period of at least 5 minutes (10 at free car parks with 500 or more spaces) to find a space, read the signs or leave. The time you entered the land should not on its own count as the start of your parking.' },
   badge:   { label: 'Blue Badge displayed',
     council: 'Show the badge was valid and displayed. Attach a copy of both sides.',
-    private: 'Show the badge was valid and displayed, and whether the car park allows Blue Badge holders. Attach a copy.' },
+    private: 'Show the badge was valid, and whether the car park allows Blue Badge holders. Attach a copy. Under the Private Parking Code of Practice (in force from 21 December 2026), a Blue Badge holder who forgot to display the badge should have the charge reduced to £20 the first time.' },
   loading: { label: 'Loading, unloading or dropping off',
     council: 'Loading is often allowed where the signs do not forbid it. Say what you were loading and for how long.',
     private: 'Say what you were loading or who you were dropping off, and for how long. Check what the signs said about it.' },
   emergency:{ label: 'Medical problem or emergency',
     council: 'Councils can cancel for genuine mitigating circumstances. Give the facts and attach evidence.',
-    private: 'Companies can cancel for genuine mitigating circumstances. Give the facts and attach evidence.' },
+    private: 'Under the Private Parking Code of Practice (in force from 21 December 2026), an emergency you could not avoid, sudden illness, a breakdown, or an overrunning medical appointment or childcare delay should be cancelled on appeal if you give reliable evidence. Give the facts and attach evidence.' },
   driver:  { label: 'Not driving, or the car was sold or stolen',
     council: 'Not being the owner at the time, or the car being taken without consent, are recognised reasons. Attach proof.',
     private: 'As the registered keeper you do not have to name the driver. If the car was sold or stolen, attach proof.' },
   details: { label: 'Details on the ticket are wrong',
     council: 'Quote exactly what is wrong: registration, place, time or the contravention described.',
     private: 'Quote exactly what is wrong: registration, place, time or the reason given.' },
+  paidexit: { label: 'I paid in full before I left',
+    council: 'Show the payment record, with the time you paid.',
+    private: 'Under the Private Parking Code of Practice (in force from 21 December 2026), at camera car parks where a tariff applies, no charge should be issued if you paid in full before you left (within 24 hours of arrival for longer stays). Show the payment record.' },
+  directed: { label: 'Sent there, or stopped briefly for directions',
+    council: 'Say who directed you there, when and why, or exactly how briefly you stopped.',
+    private: 'Under the Private Parking Code of Practice (in force from 21 December 2026), being sent onto the land by the emergency services, the landholder or the parking company, or stopping on a private road to check directions, should be cancelled on appeal if you give reliable evidence.' },
+  notshown: { label: 'Had a valid permit but forgot to display it',
+    council: 'Show the valid permit, and that it covered the time you were parked. Attach a copy.',
+    private: 'Under the Private Parking Code of Practice (in force from 21 December 2026), a valid permit you forgot to display should drop the charge to £20 for 14 days after a first appeal. Attach a copy of the permit.' },
   late:    { label: 'The letter arrived late',
     council: 'Notices must follow set steps and timings. Say exactly when each letter arrived.',
     private: 'Where no ticket was left on the car, the notice to the keeper must be delivered within 14 days, starting the day after the parking ended (Schedule 4 of the Protection of Freedoms Act 2012).' }
 };
 var EVIDENCE = { photos: 'Photos of the car, signs or lines', receipt: 'Payment receipt or app record', permit: 'Permit or Blue Badge (both sides)', witness: 'A short signed note from your witness', docs: 'Medical note, or sale or theft papers', rejection: 'The rejection letter', none: '' };
-var NEED_FOR = { signs: ['photos'], lines: ['photos'], paid: ['receipt', 'permit'], reg: ['receipt'], machine: ['photos', 'receipt'], badge: ['permit'], emergency: ['docs'], driver: ['docs'] };
+var NEED_FOR = { paidexit: ['receipt'], notshown: ['permit'], signs: ['photos'], lines: ['photos'], paid: ['receipt', 'permit'], reg: ['receipt'], machine: ['photos', 'receipt'], badge: ['permit'], emergency: ['docs'], driver: ['docs'] };
 
 function _esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function _val(id) { var el = document.getElementById(id); return el ? String(el.value || '').trim() : ''; }
@@ -1061,7 +1074,7 @@ function runFreeOutput(d) {
   h = '';
   if (d.amount > 0) {
     if (d.issuer === 'council') h = '<p class="plan-item ok">Full amount: £' + d.amount + '. With the 50% discount: £' + Math.round(d.amount / 2) + '.</p><p class="plan-item ok">Challenging within 14 days usually keeps the discount on offer if the council says no. Appeals to ' + tribunalName(d.where) + ' are free to make.</p>';
-    else h = '<p class="plan-item ok">Full amount: £' + d.amount + '. Companies usually offer 40% to 60% off for paying within 14 days, so roughly £' + Math.round(d.amount * 0.4) + ' to £' + Math.round(d.amount * 0.6) + '.</p><p class="plan-item ok">Paying usually ends your right to appeal. Independent appeals to POPLA and the Independent Appeals Service are free.</p>';
+    else h = '<p class="plan-item ok">Full amount: £' + d.amount + '. Under the Private Parking Code of Practice (in force from 21 December 2026) you get at least 40% off for paying within 14 days, so £' + Math.round(d.amount * 0.6) + ' or less. If you appeal within 28 days and they say no, that reduced rate stays open for a further 14 days.</p>' + (d.amount > 100 ? '<p class="plan-item">The Code caps charges at £100, and this notice asks for more. Say so in your appeal.</p>' : '') + '<p class="plan-item ok">Debt recovery fees are capped at £70, and can only be added once a charge is overdue. Independent appeals to POPLA and the Independent Appeals Service are free.</p>';
     h += '<p class="plan-note">The choice is yours. This is general information, not legal advice.</p>';
   }
   document.getElementById('pr-money').innerHTML = h;
