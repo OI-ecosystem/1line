@@ -34,5 +34,6 @@
   "subscription-traps-jan-2027-cancel": "subscription-renewed-without-warning-refund",
   "complain-small-claims-company-wont-pay": "company-wont-pay-small-claims-court",
   "complain-trader-deposit-work-not-done": "trader-took-deposit-work-not-done-what-are-my-rights",
-  "property-extension-worth-it-planning": "is-an-extension-worth-it-do-i-need-planning-permission"
+  "property-extension-worth-it-planning": "is-an-extension-worth-it-do-i-need-planning-permission",
+  "complain-refund-delay-still-waiting": "still-waiting-for-a-refund-how-long-should-it-take"
 }
