@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# publish.py v1.1 | 15 Dec 2026 | Also refreshes article links on the home page and tool pages (links.py) | Previous: v1.0 (no version line)
 """Publish a finished 1LINE Answers article that is already at blog/<slug>/index.html.
 
 Run from the repository root:
@@ -6,7 +7,8 @@ Run from the repository root:
 
 Adds the article's card to the top of the POSTS block in blog/index.html, makes it
 the FEATURE, adds it to blog/feed.xml and to the BLOG block of sitemap.xml, and
-records the opp_id in blog/_bot/covered.json. Refuses anything inconsistent.
+records the opp_id in blog/_bot/covered.json. Also refreshes the article links on the
+home page and on each tool page (links.py). Refuses anything inconsistent.
 Not published (Jekyll skips folders starting with _).
 """
 import html, json, os, re, sys
@@ -89,8 +91,13 @@ cov_path = "blog/_bot/covered.json"
 cov = json.load(open(cov_path))
 cov[opp] = slug
 
+import links  # blog/_bot/links.py: home page and tool page article links
+link_files = links.build(idx)  # works out every change first; stops here on a problem, before anything is written
+
 open(idx_path, "w", encoding="utf-8").write(idx)
 open("blog/feed.xml", "w", encoding="utf-8").write(feed)
 open("sitemap.xml", "w", encoding="utf-8").write(sm)
 json.dump(cov, open(cov_path, "w"), indent=2)
+for lp, ltxt in link_files.items():
+    open(lp, "w", encoding="utf-8").write(ltxt)
 print(f"published {slug} ({label}, {date}, {mins} min)")
