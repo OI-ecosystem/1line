@@ -1,4 +1,4 @@
-<!-- 1LINE Ask v1.4.3 | Updated: 25 Nov 2026 | Price now £5.95 (agreed with Adrian 25 Nov, matching the home page price tag and Lemon Squeezy). Price text only; nothing else changed. Previous: 1LINE Ask v1.4.2 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE Ask v1.4.1 | Updated: 08 Oct 2026 | "Access unlocked" note only shows with a real order or owner key. v1.4: Paid access checked by the proxy (/api/ai-paid); email version, copy, save/print, reminder, retry -->
+<!-- 1LINE Ask v1.4.4 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.4.3 (25 Nov 2026): Price now £5.95 (agreed with Adrian 25 Nov, matching the home page price tag and Lemon Squeezy). Price text only; nothing else changed. Previous: 1LINE Ask v1.4.2 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -343,6 +343,8 @@ textarea{min-height:190px}
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/ask/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -534,7 +536,8 @@ textarea{min-height:190px}
 
   </section>
 
-  <footer>
+  <div data-spread="share" data-from="ask"></div>
+<footer>
     <div class="footer-network-label">Other <a href="https://oi-ecosystem.github.io/1line" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
     <div class="footer-links">
       <a class="footer-link" href="https://oi-ecosystem.github.io/1line/message/">1LINE Message &mdash; communication clarity</a>

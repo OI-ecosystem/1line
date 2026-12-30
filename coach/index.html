@@ -1,4 +1,4 @@
-<!-- 1LINE Coach v7.5 | Updated: 25 Nov 2026 | Price now £24.95 (agreed with Adrian 25 Nov, matching the home page price tag and Lemon Squeezy). Price text only; nothing else changed. Previous: 1LINE Coach v7.4 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE Coach v7.3 | Updated: 8 Oct 2026 | Paid reports now checked by the proxy (/api/ai-paid): a real Lemon Squeezy order or the owner key is needed; ?unlocked=true alone no longer gives a report. Previous: 1LINE Coach v7.2 | Updated: 1 Oct 2026 | Readability pass + microphone on all five reflections (Career v1.6.1 template) -->
+<!-- 1LINE Coach v7.6 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v7.5 (25 Nov 2026): Price now £24.95 (agreed with Adrian 25 Nov, matching the home page price tag and Lemon Squeezy). Price text only; nothing else changed. Previous: 1LINE Coach v7.4 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108 -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -766,6 +766,17 @@ function _olPass() { return window.location.search.indexOf('unlocked=true') !== 
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/coach/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:title" content="1LINE Coach — Structured life-direction clarity from your own language.">
+<meta property="og:description" content="When your life stops feeling aligned. A premium AI-powered life direction and clarity system.">
+<meta property="og:url" content="https://lifekit333.com/coach/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lifekit333.com/coach/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE Coach — Structured life-direction clarity from your own language.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -1069,7 +1080,8 @@ function _olPass() { return window.location.search.indexOf('unlocked=true') !== 
   </section>
 
   <!-- FOOTER -->
-  <footer>
+  <div data-spread="share" data-from="coach"></div>
+<footer>
     <div class="footer-network-label">Other <a href="https://oi-ecosystem.github.io/1line" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
     <div class="footer-links">
       <a class="footer-link" href="https://oi-ecosystem.github.io/1line/signal/">1LINE Signal — market clarity</a>

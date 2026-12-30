@@ -1,4 +1,4 @@
-<!-- 1LINE Parking v1.1 | Updated: 10 Dec 2026 | Private charges brought in line with the Private Parking Code of Practice (in force from 21 December 2026), from the GOV.UK Code text: at least 40% off within 14 days and kept 14 days after a refused appeal; £100 charge cap and £70 debt-fee cap; 28-day appeals answered in 28 days; enforcement paused during second-stage appeals; 10-minute grace and 5/10-minute consideration periods; Appeals Charter cancel and £20 cases in the reason notes; three new tick boxes (paid in full before leaving, permit not displayed, sent there or stopped for directions). Council tickets unchanged. Previous: 1LINE Parking v1.0 | Updated: 30 Nov 2026 | New tool, built the same way as 1LINE Speech from 1LINE Pitch v5.7 (same look, paid-access check, microphone, spelling check, text size, analytics). England and Wales: council Penalty Charge Notices and private Parking Charge Notices, first challenge, Notice to Owner, or after a rejection. Free appeal route worked out on the page (steps, dates, reasons that fit, evidence, pay-or-appeal numbers); rules from GOV.UK and Citizens Advice only. Paid appeal letter (module "parking"): send-to, letter, points and why, attach list, next steps, if they say no (come back for the second stage), check before sending. Scotland and Northern Ireland: told plainly they are not covered. Price and checkout set once, in the config script below. -->
+<!-- 1LINE Parking v1.2 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.1 (10 Dec 2026): Private charges brought in line with the Private Parking Code of Practice (in force from 21 December 2026), from the GOV.UK Code text: at least 40% off within 14 days and kept 14 days after a refused appeal; £100 charge cap and £70 debt-fee cap; 28-day appeals answered in 28 days; enforcement paused -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -438,6 +438,14 @@ textarea.sp-small{min-height:96px;font-size:16px}
 @media (max-width:560px){.pk-when{width:auto}.pk-left,.pk-late{width:auto}}
 </style>
 <link rel="canonical" href="https://lifekit333.com/parking/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:url" content="https://lifekit333.com/parking/">
+<meta property="og:image" content="https://lifekit333.com/parking/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE Parking — Appeal a parking ticket, properly">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -756,7 +764,8 @@ textarea.sp-small{min-height:96px;font-size:16px}
     </div>
   </section>
 
-  <footer>
+  <div data-spread="share" data-from="parking"></div>
+<footer>
     <div class="footer-network-label">Other <a href="/" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
     <div class="footer-links">
       <a class="footer-link" href="/complain/">1LINE Complain — get it put right</a>

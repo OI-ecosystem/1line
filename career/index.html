@@ -1,4 +1,4 @@
-<!-- 1LINE Career v1.8.1 | Updated: 15 Nov 2026 | RC Loop prices in the next-step cards corrected to match the RC Loop site: Resume QuickStart £29 (was £49), Resume Pro £79 (was £99). Nothing else changed. Previous: 1LINE Career v1.8 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE Career v1.7 | Updated: 8 Oct 2026 | Paid reports now checked by the proxy (/api/ai-paid): a real Lemon Squeezy order or the owner key is needed; ?unlocked=true alone no longer gives a report. Previous: 1LINE Career v1.6.1 | Updated: 1 Oct 2026 | Readability pass + microphone; spelling check wording updated (text only) -->
+<!-- 1LINE Career v1.8.2 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.8.1 (15 Nov 2026): RC Loop prices in the next-step cards corrected to match the RC Loop site: Resume QuickStart £29 (was £49), Resume Pro £79 (was £99). Nothing else changed. Previous: 1LINE Career v1.8 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -286,6 +286,15 @@ function _olPass() { return window.location.search.indexOf('unlocked=true') !== 
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/career/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:url" content="https://lifekit333.com/career/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://lifekit333.com/career/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE Career — Career clarity from one sentence.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -488,6 +497,7 @@ function _olPass() { return window.location.search.indexOf('unlocked=true') !== 
   </div>
 </section>
 
+<div data-spread="share" data-from="career"></div>
 <footer>
   <div class="footer-network-label">Other <a href="https://oi-ecosystem.github.io/1line" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
   <div class="footer-links">

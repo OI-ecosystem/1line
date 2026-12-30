@@ -1,4 +1,4 @@
-<!-- 1LINE Property v1.3.5 | Updated: 15 Oct 2026 | Price index request retried once after 1.5s if it fails (each try is its own call, so each stays inside Vercel's time limit); the market-data message now carries a reference code (DATA-INDEX / NETWORK / PAGE-ERROR). Nothing else changed. Previous: 1LINE Property v1.3.4 | Updated: 15 Oct 2026 | Paid reports: list items in any shape are now shown (fixes the empty "Presentation and photos" box); a box that still cannot be filled stays visible with a reference code saying why (E1 missing, E2 empty, E3 unreadable) instead of being hidden; nearby-sales and "try again" messages carry a reference code too; real sold prices quoted exactly, only index-adjusted estimates rounded. No extra calls, no added waits. Previous: 1LINE Property v1.3.2 | Updated: 15 Oct 2026 | Fixes in the four paid reports (Buy-Check, Sell-Ready, Spend Check, Works Plan): empty sections are hidden; costs always shown as £12,000–£18,000; nearby-sales data is retried once and, if it still fails, the report says so and asks you to run it again from your receipt link; prompts say "nearby sales" (never "comps") and use rounded figures; guards against missing or malformed report fields. Default £19 report unchanged. Previous: 1LINE Property v1.3.0 | Updated: 15 Oct 2026 | Property family: Buy-Check £29, Sell-Ready £29, Spend Check £9, Works Plan £9 (LS product 1LINE - PROPERTYPLAN) on /property/?tier=<name> (wording above the box changes; layout unchanged); fixed-rule price position and ceiling test; fixed "What next?" section at the end of the £19 report (Works Plan, Sell-Ready, Spend Check; Planning/Bill links only when relevant); England-only postcode message. Default page otherwise unchanged. Previous: 1LINE Property v1.2.2 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE Property v1.2.1 | Updated: 08 Oct 2026 | "Access unlocked" note only shows with a real order or owner key. v1.2: Paid access via /api/ai-paid; v1.1: Home MOT, save/print, retry, og image -->
+<!-- 1LINE Property v1.3.6 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.3.5 (15 Oct 2026): Price index request retried once after 1.5s if it fails (each try is its own call, so each stays inside Vercel's time limit); the market-data message now carries a reference code (DATA-INDEX / NETWORK / PAGE-ERROR). Nothing else changed. Previous: 1LINE Property v1.3.4 | Updated: 15 Oct 2026 | Paid  -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -364,6 +364,8 @@ textarea:focus{border-color:#1A2744;box-shadow:0 0 0 3px rgba(26,39,68,0.12)}
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/property/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -623,6 +625,7 @@ textarea:focus{border-color:#1A2744;box-shadow:0 0 0 3px rgba(26,39,68,0.12)}
   <div id="tier-body"></div>
 </section>
 
+<div data-spread="share" data-from="property"></div>
 <footer>
   <div class="footer-network-label">Other <a href="https://oi-ecosystem.github.io/1line" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
   <div class="footer-links">

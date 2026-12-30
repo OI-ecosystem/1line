@@ -1,4 +1,4 @@
-<!-- 1LINE OOO v2.3 | Updated: 10 Oct 2026 | Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE OOO v2.2 | Updated: 1 Oct 2026 | v2.1 + cross-sell cards linked to Bio, Pitch, Resolver -->
+<!-- 1LINE OOO v2.4 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v2.3 (10 Oct 2026): Text size A- / A+ buttons (bottom right, remembered per browser) and a larger, wider layout on big screens (108% from 900px, 110% from 1200px; phones unchanged). Display only - nothing else changed. Previous: 1LINE OOO v2.2 | Updated: 1 Oct 2026 | v2.1 + cross-sell cards linked to Bio, Pitch, Resolv -->
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -550,6 +550,14 @@ textarea:focus{border-color:#1A2744;box-shadow:0 0 0 3px rgba(26,39,68,0.12)}
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/OOO/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:url" content="https://lifekit333.com/OOO/">
+<meta property="og:image" content="https://lifekit333.com/OOO/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE OOO — Your out of office, written instantly">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -739,7 +747,8 @@ textarea:focus{border-color:#1A2744;box-shadow:0 0 0 3px rgba(26,39,68,0.12)}
   </section>
 
   <!-- FOOTER -->
-  <footer>
+  <div data-spread="share" data-from="ooo" data-line="Know someone who could use this? Send it to them."></div>
+<footer>
     <div class="footer-network-label">Other <a href="https://oi-ecosystem.github.io/1line" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
     <div class="footer-links">
       <a class="footer-link" href="https://oi-ecosystem.github.io/1line/everecho/">EverEcho — baby identity</a>

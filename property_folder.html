@@ -1,4 +1,4 @@
-<!-- 1LINE Property Overview v1.4 | Updated: 15 Dec 2026 | Added "Questions people ask": links to this tool's blog articles, before the footer (kept up to date by the blog robot, blog/_bot/links.py) | Previous: v1.3 (15 Oct 2026): Second button directly underneath the Run button (same width, on every screen size): "Buying or selling? See all checks" scrolls down to the four product tiles, so buyers and sellers see their checks without scrolling the whole page. Nothing else changed. Previous: 1LINE Property Overview v1.2 | Updated: 15 Oct 2026 | Flow: "Start here" £19 report first, then "depending on what you're doing" 2x2 tiles (Buy-Check, Sell-Ready, Spend Check, Works Plan) linking to /property/?tier=, each marked "works on its own" or "best after your report". Additions, plus the free-vs-paid heading now reads "Start here". Previous: 1LINE Property Overview v1.1 | Updated: 15 Oct 2026 | "England only" shown under the Run button, in the not-a-valuation section and under the prices. Text additions only. Previous: 1LINE Property Overview v1.0 | Updated: 06 Oct 2026 | Landing page built from Astro Overview v4.1 template -->
+<!-- 1LINE Property Overview v1.5 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.4 (15 Dec 2026): Added "Questions people ask": links to this tool's blog articles, before the footer (kept up to date by the blog robot, blog/_bot/links.py) | Previous: v1.3 (15 Oct 2026): Second button directly underneath the Run button (same width, on every screen size): "Buying or selling? See all checks" scrolls -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -606,6 +606,12 @@
 <script>window.lemonSqueezyAffiliateConfig = { store: "opportunity-intelligence" };</script>
 <script src="https://lmsqueezy.com/affiliate.js" defer></script>
 <link rel="canonical" href="https://lifekit333.com/property_folder.html">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:image" content="https://lifekit333.com/property/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE Property — Your property. Its position. Its potential.">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 
@@ -852,6 +858,7 @@
 <a class="ola-all" href="/blog/">All answers &rarr;</a>
 </section>
 <!-- ANSWERS:END -->
+<div data-spread="share" data-from="property"></div>
 <footer>
   <div class="footer-inner">
     <div style="display:flex; flex-direction:column; gap:0.35rem;">

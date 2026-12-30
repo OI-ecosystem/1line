@@ -1,4 +1,4 @@
-# links.py v1.0 | 15 Dec 2026 | New: keeps article links on the home page and on each tool page up to date | Previous: none
+# links.py v1.1 | 30 Dec 2026 | Also gives every article its link preview picture (by topic), the share strip and the counts script (spread layer) | Previous: v1.0 (15 Dec 2026): keeps article links on the home page and on each tool page up to date
 """Internal links for 1LINE Answers, so Google and readers can reach every article.
 
 publish.py calls build(idx_html) after adding a new article to blog/index.html.
@@ -85,6 +85,40 @@ def tool_block(items):
             '</section>')
 
 
+# Spread layer (30 Dec 2026): link preview picture by topic, share strip and counts script on every article.
+TOPIC_IMG = {"complaints & scams": "rights", "bills & money": "money", "gifts & family": "gifts",
+             "home & property": "home", "markets": "markets", "work & words": "work"}
+SPREAD_JS = '<script src="/assets/spread.js"></script>'
+
+
+def spread_article(doc, slug):
+    """Returns the article with preview tags, share strip and counts script added; unchanged if already there."""
+    sec = re.search(r'<meta property="article:section" content="([^"]*)"', doc)
+    topic = TOPIC_IMG.get(html.unescape(sec.group(1)).strip().lower(), "all") if sec else "all"
+    add = []
+    if 'property="og:image"' not in doc:
+        add += [f'<meta property="og:image" content="https://lifekit333.com/blog/assets/og-{topic}.jpg">',
+                '<meta property="og:image:width" content="1200">', '<meta property="og:image:height" content="630">']
+    doc = doc.replace('<meta name="twitter:card" content="summary">', '<meta name="twitter:card" content="summary_large_image">', 1)
+    if 'name="twitter:card"' not in doc:
+        add.append('<meta name="twitter:card" content="summary_large_image">')
+    if SPREAD_JS not in doc:
+        add.append(SPREAD_JS)
+    if add:
+        if len(re.findall(r"(?m)^</head>", doc)) != 1:
+            raise SystemExit(f"links.py: cannot find one </head> in blog/{slug}/")
+        doc = re.sub(r"(?m)^</head>", lambda m: "\n".join(add) + "\n</head>", doc, count=1)
+    if 'data-spread="share"' not in doc:
+        slot = f'<div data-spread="share" data-from="{slug}"></div>\n'
+        for mark in ('        <section class="faq"', '        <p class="disclaimer">', '</main>'):
+            if doc.count(mark) >= 1:
+                doc = doc.replace(mark, "        " + slot + mark, 1) if mark != "</main>" else doc.replace(mark, slot + mark, 1)
+                break
+        else:
+            raise SystemExit(f"links.py: no place for the share strip in blog/{slug}/")
+    return doc
+
+
 def build(idx_html, root="."):
     cwd = os.getcwd()
     os.chdir(root)
@@ -109,6 +143,12 @@ def build(idx_html, root="."):
                     raise SystemExit(f"links.py: cannot find one <footer> in {path}")
                 doc = doc.replace("<footer", T_START + "\n" + T_END + "\n<footer", 1)
             out[path] = replace_between(doc, T_START, T_END, tool_block(arts), path)
+        for p in items:
+            path = f"blog/{p['slug']}/index.html"
+            doc = open(path, encoding="utf-8").read()
+            new = spread_article(doc, p["slug"])
+            if new != doc:
+                out[path] = new
         return out
     finally:
         os.chdir(cwd)

@@ -1,4 +1,4 @@
-<!-- 1LINE Speech v1.0 | Updated: 29 Nov 2026 | New tool, built from 1LINE Pitch v5.7 (same look, same paid-access check, microphone, spelling check, text size and analytics). Speech-type buttons (weddings, celebrations and work, lodge, club and remembrance), a short form, a free speech plan worked out on the page (shape, timing, gaps; nothing sent anywhere), then the paid full speech (module "speech"): three opening lines to choose from, the speech in sections, closing toast or line, cue cards, delivery tips, facts used, fill-these-in, check-before-you-speak; copy and print. Uses only what the person types; gaps are marked, never invented. Price and checkout set once, in the config script below. -->
+<!-- 1LINE Speech v1.1 | Updated: 30 Dec 2026 | Link preview picture and tags, share strip, counts and report footer line (assets/spread.js) | Previous: v1.0 (29 Nov 2026): New tool, built from 1LINE Pitch v5.7 (same look, same paid-access check, microphone, spelling check, text size and analytics). Speech-type buttons (weddings, celebrations and work, lodge, club and remembrance), a short form, a free speech plan worked out on the page (shape, timing, gaps; nothing se -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -424,6 +424,14 @@ textarea.sp-small{min-height:96px;font-size:16px}
 }
 </style>
 <link rel="canonical" href="https://lifekit333.com/speech/">
+<!-- Link preview and sharing (spread layer, 30 Dec 2026) -->
+<meta property="og:url" content="https://lifekit333.com/speech/">
+<meta property="og:image" content="https://lifekit333.com/speech/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1LINE Speech — Say it well. In your own words.">
+<meta name="twitter:card" content="summary_large_image">
+<script src="/assets/spread.js"></script>
 </head>
 <body>
 <div class="textsize-group" role="group" aria-label="Text size"><button type="button" class="textsize-btn" id="textsize-down" onclick="changeTextSize(-1)" aria-label="Make text smaller" title="Make text smaller">A&minus;</button><button type="button" class="textsize-btn" id="textsize-up" onclick="changeTextSize(1)" aria-label="Make text larger" title="Make text larger">A+</button></div>
@@ -725,7 +733,8 @@ textarea.sp-small{min-height:96px;font-size:16px}
     </div>
   </section>
 
-  <footer>
+  <div data-spread="share" data-from="speech" data-line="Know someone who could use this? Send it to them."></div>
+<footer>
     <div class="footer-network-label">Other <a href="/" class="oneline-mark" style="font-size:10px;"><span class="n">1</span><span class="l">LINE</span></a> utilities</div>
     <div class="footer-links">
       <a class="footer-link" href="/pitch/">1LINE Pitch — explain what you do</a>
