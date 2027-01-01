@@ -577,6 +577,12 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://lifekit333.com/blog/moved-house-how-to-sort-energy-bills/</loc>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
   <!-- BLOG:END -->
 
 </urlset>
